@@ -10,7 +10,9 @@ echo 4. Monitoreo Continuo (Ctrl+C para detener)
 echo 5. Definir Cantidad de Paquetes (10 paquetes)
 echo 6. Prueba de Carga (Paquetes de 1000 bytes)
 echo 7. Resolucion de Nombres (IP a Hostname)
-echo 8. Salir
+echo 8. Consulta de DNS (nslookup)
+echo 9. Trazar Ruta de Red (tracert)
+echo 10. Salir
 
 set /p opcion=Seleccione una opcion (1-8):
 if %opcion%==1 goto loopback
@@ -20,7 +22,9 @@ if %opcion%==4 goto continuo
 if %opcion%==5 goto cantidad
 if %opcion%==6 goto carga
 if %opcion%==7 goto resolucion
-if %opcion%==8 exit
+if %opcion%==8 goto dns
+if %opcion%==9 goto ruta
+if %opcion%==10 exit
 goto menu
 
 :loopback
@@ -63,5 +67,19 @@ goto menu
 :resolucion
 set /p ip=Ingrese la direccion IP para resolver nombre: 
 ping -a %ip%
+pause
+goto menu
+
+:dns
+set /p dominio=Ingrese el dominio a consultar:
+nslookup %dominio%
+pause
+goto menu
+
+:ruta
+set /p destino=Ingrese la URL o IP para trazar la ruta:
+tracert %destino%
+pause
+goto menu
 pause
 goto menu
